@@ -9,6 +9,7 @@ export function Navigation() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const reduced = useReducedMotion();
+  const menuPanelRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 60);
@@ -18,11 +19,36 @@ export function Navigation() {
 
   useEffect(() => {
     const fn = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setMenuOpen(false);
+      if (!menuOpen) return;
+      if (e.key === 'Escape') {
+        setMenuOpen(false);
+        return;
+      }
+      if (e.key === 'Tab' && menuPanelRef.current) {
+        const focusable = Array.from(
+          menuPanelRef.current.querySelectorAll<HTMLElement>(
+            'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])',
+          ),
+        );
+        if (focusable.length === 0) return;
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+        if (e.shiftKey) {
+          if (document.activeElement === first) {
+            e.preventDefault();
+            last.focus();
+          }
+        } else {
+          if (document.activeElement === last) {
+            e.preventDefault();
+            first.focus();
+          }
+        }
+      }
     };
     document.addEventListener('keydown', fn);
     return () => document.removeEventListener('keydown', fn);
-  }, []);
+  }, [menuOpen]);
 
   return (
     <>
@@ -70,6 +96,7 @@ export function Navigation() {
             />
             <motion.div
               key="menu-panel"
+              ref={menuPanelRef}
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
@@ -89,7 +116,7 @@ export function Navigation() {
             >
               <div className="dialog-top">
                 <span>Lisan Estro / Index</span>
-                <button autoFocus onClick={() => setMenuOpen(false)}>Close ×</button>
+                <button autoFocus onClick={() => setMenuOpen(false)} aria-label="Close menu">Close <span aria-hidden="true">×</span></button>
               </div>
               <nav>
                 {['Work', 'Agency', 'Services', 'Contact'].map((label, i) => (
@@ -317,7 +344,7 @@ export function Footer() {
       <dialog ref={dialog} className="contact-dialog">
         <div className="dialog-top">
           <span className="eyebrow">A conversation starts here</span>
-          <button autoFocus onClick={() => dialog.current?.close()}>Close ×</button>
+          <button autoFocus onClick={() => dialog.current?.close()} aria-label="Close contact dialog">Close <span aria-hidden="true">×</span></button>
         </div>
         <h2>Tell us what<br />you have in mind.</h2>
         {site.email ? (

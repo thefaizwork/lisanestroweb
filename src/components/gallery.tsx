@@ -1,8 +1,9 @@
 'use client';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import type { Project } from '@/lib/types';
 import { Media } from './media';
+import { HoverPreview, useHoverPreview } from './hover-preview';
 
 export function Gallery({ initial }: { initial: Project[] }) {
   const [projects, setProjects] = useState(initial);
@@ -10,7 +11,10 @@ export function Gallery({ initial }: { initial: Project[] }) {
   const [active, setActive] = useState<Project | null>(null);
   const reduced = useReducedMotion();
   const ease: [number, number, number, number] = [0.165, 0.84, 0.44, 1];
+  const dialogPanelRef = useRef<HTMLDivElement>(null);
+  const { show, hide } = useHoverPreview();
 
+  // Periodic refresh + focus refresh
   useEffect(() => {
     const refresh = () => {
       if (!document.hidden)
@@ -27,17 +31,43 @@ export function Gallery({ initial }: { initial: Project[] }) {
     };
   }, []);
 
+  // Dialog keyboard: Escape to close, Tab trapped inside panel
   useEffect(() => {
     if (!active) return;
     const fn = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setActive(null);
+      if (e.key === 'Escape') {
+        setActive(null);
+        return;
+      }
+      if (e.key === 'Tab' && dialogPanelRef.current) {
+        const focusable = Array.from(
+          dialogPanelRef.current.querySelectorAll<HTMLElement>(
+            'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])',
+          ),
+        );
+        if (focusable.length === 0) return;
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+        if (e.shiftKey) {
+          if (document.activeElement === first) { e.preventDefault(); last.focus(); }
+        } else {
+          if (document.activeElement === last) { e.preventDefault(); first.focus(); }
+        }
+      }
     };
     document.addEventListener('keydown', fn);
     return () => document.removeEventListener('keydown', fn);
   }, [active]);
 
+  // Hide preview when dialog opens
+  useEffect(() => {
+    if (active) hide();
+  }, [active, hide]);
+
   const featured = projects.filter(p => p.featured);
-  const archive = projects.filter(p => !p.featured && (filter === 'All' || p.category === filter));
+  const archive = projects.filter(
+    p => !p.featured && (filter === 'All' || p.category === filter),
+  );
 
   function card(project: Project, index: number) {
     return (
@@ -49,9 +79,17 @@ export function Gallery({ initial }: { initial: Project[] }) {
         viewport={{ once: true, amount: 0.05 }}
         transition={{ duration: reduced ? 0 : 0.5, delay: Math.min(index % 6 * 0.055, 0.4) }}
       >
-        <div className="project-image">
+        <div
+          className="project-image"
+          onMouseEnter={() => show(project)}
+          onMouseLeave={hide}
+        >
           <Media project={project} />
-          <button className="project-open" onClick={() => setActive(project)} aria-label={`View ${project.title}`}>
+          <button
+            className="project-open"
+            onClick={() => setActive(project)}
+            aria-label={`View ${project.title}`}
+          >
             <span>View project ↗</span>
           </button>
           <span className="media-kind">
@@ -80,16 +118,23 @@ export function Gallery({ initial }: { initial: Project[] }) {
         <span>01 / Selected work</span>
         <span>{String(featured.length).padStart(2, '0')} projects · An evolving collection</span>
       </div>
+
       {featured.length > 0 && <div className="featured-grid">{featured.map(card)}</div>}
 
       <div className="archive-bar">
         <span className="eyebrow">02 / The archive</span>
         <div className="filters" aria-label="Filter projects">
-          {['All', ...new Set(projects.filter(p => !p.featured).map(p => p.category))].map(category => (
-            <button key={category} aria-pressed={filter === category} onClick={() => setFilter(category)}>
-              {category}
-            </button>
-          ))}
+          {['All', ...new Set(projects.filter(p => !p.featured).map(p => p.category))].map(
+            category => (
+              <button
+                key={category}
+                aria-pressed={filter === category}
+                onClick={() => setFilter(category)}
+              >
+                {category}
+              </button>
+            ),
+          )}
         </div>
       </div>
 
@@ -101,6 +146,10 @@ export function Gallery({ initial }: { initial: Project[] }) {
         </p>
       )}
 
+      {/* Floating cursor preview — rendered once, portal-like via fixed positioning */}
+      <HoverPreview />
+
+      {/* Project detail overlay */}
       <AnimatePresence>
         {active && (
           <motion.div
@@ -126,8 +175,15 @@ export function Gallery({ initial }: { initial: Project[] }) {
             onClick={e => { if (e.target === e.currentTarget) setActive(null); }}
           >
             <motion.div
+              ref={dialogPanelRef}
               className="project-dialog"
-              style={{ background: 'var(--paper)', padding: '25px', maxHeight: '94dvh', overflowY: 'auto', margin: 'auto' }}
+              style={{
+                background: 'var(--paper)',
+                padding: '25px',
+                maxHeight: '94dvh',
+                overflowY: 'auto',
+                margin: 'auto',
+              }}
               initial={reduced ? false : { opacity: 0, scale: 0.96 }}
               animate={{ opacity: 1, scale: 1 }}
               exit={reduced ? { opacity: 0 } : { opacity: 0, scale: 0.96 }}
@@ -135,7 +191,9 @@ export function Gallery({ initial }: { initial: Project[] }) {
             >
               <div className="dialog-top">
                 <span className="eyebrow">Selected perspective</span>
-                <button autoFocus onClick={() => setActive(null)} aria-label="Close project">Close ×</button>
+                <button autoFocus onClick={() => setActive(null)} aria-label="Close project">
+                  Close <span aria-hidden="true">×</span>
+                </button>
               </div>
               <div className="expanded-media">
                 <Media key={active.id} project={active} expanded />
@@ -150,21 +208,32 @@ export function Gallery({ initial }: { initial: Project[] }) {
                   {active.client && <p>{active.client}</p>}
                   {active.services.length > 0 && <p>{active.services.join(' · ')}</p>}
                   {active.externalLink && (
-                    <a href={active.externalLink} target="_blank" rel="noreferrer">Visit project ↗</a>
+                    <a href={active.externalLink} target="_blank" rel="noreferrer">
+                      Visit project ↗
+                    </a>
                   )}
                 </div>
               </div>
               <div className="dialog-next">
                 <button
                   onClick={() =>
-                    setActive(projects[(projects.findIndex(p => p.id === active.id) - 1 + projects.length) % projects.length])
+                    setActive(
+                      projects[
+                        (projects.findIndex(p => p.id === active.id) - 1 + projects.length) %
+                          projects.length
+                      ],
+                    )
                   }
                 >
                   ← Previous
                 </button>
                 <button
                   onClick={() =>
-                    setActive(projects[(projects.findIndex(p => p.id === active.id) + 1) % projects.length])
+                    setActive(
+                      projects[
+                        (projects.findIndex(p => p.id === active.id) + 1) % projects.length
+                      ],
+                    )
                   }
                 >
                   Next project →
