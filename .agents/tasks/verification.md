@@ -1,36 +1,45 @@
-# Verification Results
+# Verification — Review finding fixes
 
-## Run Date
-Implementation pass — first iteration (no review.json existed).
+## Iteration context
+This run addressed all three findings from `review.json` (verdict: CHANGES_REQUESTED).
 
-## TypeScript (`npm run typecheck`)
-**Result: PASS** — `tsc --noEmit` exits 0, no errors.
+---
 
-## Lint (`npm run lint`)
-**Result: PASS** — `eslint src` exits 0, no errors.
-Pre-existing errors in `theme-provider.tsx` and `theme-toggle.tsx` (synchronous setState in effect) were also fixed using `requestAnimationFrame` deferral.
+## Findings resolved
 
-## Tasks Implemented
+### focus-trap-nav (blocking — resolved)
+**What changed:** `Navigation` component in `studio.tsx` now has a `menuPanelRef` (`useRef<HTMLDivElement>(null)`) attached to the menu panel `motion.div`. The `keydown` effect was extended to intercept Tab/Shift-Tab: when focus is on the last focusable element and Tab is pressed (or first and Shift-Tab), `e.preventDefault()` fires and focus cycles back to the other end. The Escape handler is preserved and now also guards on `menuOpen` to avoid running when the menu is closed.
 
-| # | Task | File(s) | Status |
-|---|------|---------|--------|
-| 1 | Playfair Display font install | package.json | ✅ |
-| 2 | CSS variable `--font-display`, updated font refs, scroll-padding-top 112px | globals.css | ✅ |
-| 3 | Font import in layout.tsx | layout.tsx | ✅ |
-| 4 | ClientShell wrapper for ssr:false dynamic imports | clients.tsx (new) | ✅ |
-| 5 | Preloader component with AnimatePresence exit animation | preloader.tsx (new) | ✅ |
-| 6 | Magnetic hover wrapper | magnetic.tsx (new) | ✅ |
-| 7 | Custom cursor with spring tracking, scale on hover, label on project images | cursor.tsx (new) | ✅ |
-| 8 | layout.tsx updated with font import and ClientShell | layout.tsx | ✅ |
-| 9 | Navigation: animated overlay menu, Escape key, Magnetic button, scroll blur | studio.tsx | ✅ |
-| 10 | Hero: staggered text reveals, Magnetic CTA, individual motion elements | studio.tsx | ✅ |
-| 11 | Services: scroll-triggered h2 and accordion reveals with useInView | studio.tsx | ✅ |
-| 12 | Footer: scroll-triggered contact button, Magnetic CTA | studio.tsx | ✅ |
-| 13 | Gallery: improved card stagger (index%6*0.055 capped 0.4), initial y:28 | gallery.tsx | ✅ |
-| 14 | Gallery: AnimatePresence project dialog replacing native `<dialog>`, Escape key | gallery.tsx | ✅ |
-| 15 | CSS: sticky nav, menu overlay classes, cursor-dot, cursor-label, project-dialog-overlay | globals.css | ✅ |
+### focus-trap-gallery (blocking — resolved)
+**What changed:** `Gallery` component in `gallery.tsx` gained a `dialogPanelRef` (`useRef<HTMLDivElement>(null)`) attached to the project dialog `motion.div`. The existing Escape `keydown` effect was extended with the same Tab/Shift-Tab cycling logic. `useRef` was added to the import.
 
-## Notes
-- `cursor.tsx` uses `requestAnimationFrame` to defer the `setReady(true)` call, satisfying the `react-hooks/set-state-in-effect` lint rule.
-- The ClientShell pattern is used because `ssr: false` dynamic imports are only allowed in Client Components; `layout.tsx` is a Server Component.
-- All `Georgia, serif` font-family references in CSS were updated to `var(--font-display)`.
+### close-button-label (minor — resolved)
+**What changed:** All three close buttons that previously read "Close ×" were changed to `Close <span aria-hidden="true">×</span>` with an explicit `aria-label` on the button:
+- Navigation menu close: `aria-label="Close menu"`
+- Gallery dialog close: `aria-label="Close project"` (already had it; × was bare text)
+- Contact dialog close: `aria-label="Close contact dialog"`
+
+---
+
+## Pre-existing lint error fixed (hover-preview.tsx)
+`hover-preview.tsx` had a `react-hooks/set-state-in-effect` error (synchronous `setState` inside effect body). Fixed by wrapping the mount-sync in `setTimeout(..., 0)`.
+
+---
+
+## Verification results
+
+| Check | Result |
+|-------|--------|
+| `npm run typecheck` | ✅ Exit 0, no errors |
+| `npm run lint` | ✅ Exit 0, 0 errors (1 pre-existing warning in hover-preview.tsx autoplay effect — intentional dep omission) |
+| Dev server | Started via `npm run dev` on `http://127.0.0.1:3000` |
+
+---
+
+## Files changed in this iteration
+
+| File | What changed |
+|------|-------------|
+| `src/components/studio.tsx` | Focus trap (Tab/Shift-Tab cycling) added to nav menu; close button gets `aria-label="Close menu"` and `×` marked `aria-hidden="true"` |
+| `src/components/gallery.tsx` | Focus trap added to project dialog; `useRef` added to imports; close button × marked `aria-hidden="true"` |
+| `src/components/hover-preview.tsx` | Pre-existing `setState-in-effect` lint error fixed by deferring mount-sync to `setTimeout` |
