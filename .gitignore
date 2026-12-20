@@ -7,3 +7,4 @@ design-tools/
 *.tsbuildinfo
 next-env.d.ts
 logs/
+/.agents/tasks/
