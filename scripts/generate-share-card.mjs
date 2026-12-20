@@ -3,7 +3,31 @@ import sharp from 'sharp';
 
 const width = 1200;
 const height = 630;
-const monogram = await readFile(new URL('../public/brand/monogram.png', import.meta.url));
+const originalLogo = await readFile(new URL('../public/brand/le-logo.png', import.meta.url));
+const crop = { left: 70, top: 280, width: 850, height: 1040 };
+const feather = 90;
+const { data: croppedLogo } = await sharp(originalLogo).extract(crop).removeAlpha().raw().toBuffer({ resolveWithObject: true });
+const rgba = Buffer.alloc(crop.width * crop.height * 4);
+for (let y = 0; y < crop.height; y += 1) {
+  for (let x = 0; x < crop.width; x += 1) {
+    const sourceIndex = (y * crop.width + x) * 3;
+    const targetIndex = (y * crop.width + x) * 4;
+    const edge = Math.min(x, y, crop.width - 1 - x, crop.height - 1 - y);
+    const red = croppedLogo[sourceIndex];
+    const green = croppedLogo[sourceIndex + 1];
+    const blue = croppedLogo[sourceIndex + 2];
+    const distance = Math.hypot(red - 250, green - 245, blue - 241);
+    const colorOpacity = Math.max(0, Math.min(1, (distance - 14) / 70));
+    rgba[targetIndex] = red;
+    rgba[targetIndex + 1] = green;
+    rgba[targetIndex + 2] = blue;
+    rgba[targetIndex + 3] = Math.round(255 * colorOpacity * Math.min(1, edge / feather));
+  }
+}
+const monogram = await sharp(rgba, { raw: { width: crop.width, height: crop.height, channels: 4 } })
+  .resize({ height: 540 })
+  .png()
+  .toBuffer();
 
 const background = Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}">
   <defs>
@@ -24,9 +48,9 @@ const background = Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="$
 </svg>`);
 
 const image = await sharp(background)
-  .composite([{ input: await sharp(monogram).resize({ width: 430 }).toBuffer(), left: 746, top: 75 }])
+  .composite([{ input: monogram, left: 724, top: 36 }])
   .png({ compressionLevel: 9 })
   .toBuffer();
 
-await writeFile(new URL('../public/brand/share-card.png', import.meta.url), image);
+await writeFile(new URL('../public/brand/share-card-v2.png', import.meta.url), image);
 console.log(`Generated 1200×630 share image (${Math.round(image.length / 1024)} KB)`);

@@ -15,13 +15,13 @@ export const metadata: Metadata = {
     siteName: 'Lisan Estro',
     title: 'Lisan Estro — Ideas with edge. Made to move.',
     description: 'Creative direction, motion, brand identity, and digital experiences with a point of view.',
-    images: [{ url: '/brand/share-card.png', width: 1200, height: 630, alt: 'Lisan Estro — Ideas with edge. Made to move.' }],
+    images: [{ url: '/brand/share-card-v2.png', width: 1200, height: 630, alt: 'Lisan Estro — Ideas with edge. Made to move.' }],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'Lisan Estro — Ideas with edge. Made to move.',
     description: 'Creative direction, motion, brand identity, and digital experiences with a point of view.',
-    images: ['/brand/share-card.png'],
+    images: ['/brand/share-card-v2.png'],
   },
   icons: { icon: '/brand/logo.png' },
 };
