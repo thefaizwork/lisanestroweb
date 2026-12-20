@@ -3,16 +3,46 @@ import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import type { Project } from '@/lib/types';
 import { Media } from './media';
-import { HoverPreview, useHoverPreview } from './hover-preview';
+
+function genreOf(project: Project) {
+  return project.genre === 'Technology' ? 'Technology' : 'Creative';
+}
+
+function GenreSection({ genre, items, renderCard }: {
+  genre: 'Creative' | 'Technology';
+  items: Project[];
+  renderCard: (project: Project, index: number) => React.ReactNode;
+}) {
+  const [open, setOpen] = useState(false);
+  return (
+    <details className="work-genre" onToggle={event => setOpen(event.currentTarget.open)}>
+      <summary>
+        <span className="genre-title">{genre} projects</span>
+        <small>{String(items.length).padStart(2, '0')}</small>
+        <span className="genre-arrow" aria-hidden="true">↗</span>
+      </summary>
+      {open && (items.length
+        ? <>
+            {genre === 'Creative' && (
+              <p className="genre-intro">
+                These projects shaped us. The new Lisan Estro brings sharper ideas,
+                finer execution, and a higher standard to everything we make.
+                Our best work is ahead.
+              </p>
+            )}
+            <div className="genre-grid">{items.map(renderCard)}</div>
+          </>
+        : <p className="genre-empty">Projects coming soon.</p>)}
+    </details>
+  );
+}
 
 export function Gallery({ initial }: { initial: Project[] }) {
   const [projects, setProjects] = useState(initial);
-  const [filter, setFilter] = useState('All');
   const [active, setActive] = useState<Project | null>(null);
   const reduced = useReducedMotion();
   const ease: [number, number, number, number] = [0.165, 0.84, 0.44, 1];
   const dialogPanelRef = useRef<HTMLDivElement>(null);
-  const { show, hide } = useHoverPreview();
 
   // Periodic refresh + focus refresh
   useEffect(() => {
@@ -20,7 +50,11 @@ export function Gallery({ initial }: { initial: Project[] }) {
       if (!document.hidden)
         fetch('/api/projects')
           .then(r => (r.ok ? r.json() : null))
-          .then(data => { if (data) setProjects(data); })
+          .then(data => {
+            if (data) setProjects(previous =>
+              JSON.stringify(previous) === JSON.stringify(data) ? previous : data,
+            );
+          })
           .catch(() => {});
     };
     const timer = setInterval(refresh, 15000);
@@ -59,16 +93,6 @@ export function Gallery({ initial }: { initial: Project[] }) {
     return () => document.removeEventListener('keydown', fn);
   }, [active]);
 
-  // Hide preview when dialog opens
-  useEffect(() => {
-    if (active) hide();
-  }, [active, hide]);
-
-  const featured = projects.filter(p => p.featured);
-  const archive = projects.filter(
-    p => !p.featured && (filter === 'All' || p.category === filter),
-  );
-
   function card(project: Project, index: number) {
     return (
       <motion.article
@@ -79,11 +103,7 @@ export function Gallery({ initial }: { initial: Project[] }) {
         viewport={{ once: true, amount: 0.05 }}
         transition={{ duration: reduced ? 0 : 0.5, delay: Math.min(index % 6 * 0.055, 0.4) }}
       >
-        <div
-          className="project-image"
-          onMouseEnter={() => show(project)}
-          onMouseLeave={hide}
-        >
+        <div className="project-image">
           <Media project={project} />
           <button
             className="project-open"
@@ -92,9 +112,6 @@ export function Gallery({ initial }: { initial: Project[] }) {
           >
             <span>View project ↗</span>
           </button>
-          <span className="media-kind">
-            {project.type === 'video' ? '↗ Motion' : project.animated ? '↗ Animated' : '↗ Still'}
-          </span>
         </div>
         <button className="project-heading" onClick={() => setActive(project)}>
           <h3>{project.title}</h3>
@@ -114,40 +131,22 @@ export function Gallery({ initial }: { initial: Project[] }) {
 
   return (
     <section id="work" className="work-section">
-      <div className="section-label">
-        <span>01 / Selected work</span>
-        <span>{String(featured.length).padStart(2, '0')} projects · An evolving collection</span>
+      <div className="work-genres">
+        {(['Creative', 'Technology'] as const).map(genre => (
+          <GenreSection
+            key={genre}
+            genre={genre}
+            items={projects.filter(project => genreOf(project) === genre)}
+            renderCard={card}
+          />
+        ))}
       </div>
-
-      {featured.length > 0 && <div className="featured-grid">{featured.map(card)}</div>}
-
-      <div className="archive-bar">
-        <span className="eyebrow">02 / The archive</span>
-        <div className="filters" aria-label="Filter projects">
-          {['All', ...new Set(projects.filter(p => !p.featured).map(p => p.category))].map(
-            category => (
-              <button
-                key={category}
-                aria-pressed={filter === category}
-                onClick={() => setFilter(category)}
-              >
-                {category}
-              </button>
-            ),
-          )}
-        </div>
-      </div>
-
-      <div className="archive-grid">{archive.map(card)}</div>
 
       {projects.length === 0 && (
         <p className="empty-gallery">
           New perspectives are on their way.<br />Our project archive is taking shape.
         </p>
       )}
-
-      {/* Floating cursor preview — rendered once, portal-like via fixed positioning */}
-      <HoverPreview />
 
       {/* Project detail overlay */}
       <AnimatePresence>

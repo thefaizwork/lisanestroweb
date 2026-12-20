@@ -17,7 +17,7 @@ export default function Preloader() {
     const timer = setTimeout(() => {
       timerDone = true;
       tryHide();
-    }, 500);
+    }, 2000);
 
     function onLoad() {
       loaded = true;
@@ -43,7 +43,7 @@ export default function Preloader() {
         <motion.div
           key="preloader"
           initial={{ opacity: 1, y: 0 }}
-          exit={reduced ? { opacity: 0, y: 0 } : { opacity: 0, y: -20 }}
+          exit={{ opacity: 0, y: 0 }}
           transition={{ duration: reduced ? 0 : 0.5, ease: [0.165, 0.84, 0.44, 1] }}
           style={{
             position: 'fixed',
@@ -51,17 +51,22 @@ export default function Preloader() {
             zIndex: 100,
             background: 'var(--paper)',
             display: 'flex',
+            flexDirection: 'column',
+            gap: '18px',
             alignItems: 'center',
             justifyContent: 'center',
           }}
         >
           <img
-            src="/brand/logo.png"
+            src="/brand/logo-blend.png"
             alt="Lisan Estro"
             width={120}
             height={180}
-            style={{ objectFit: 'contain' }}
+            style={{ objectFit: 'contain', mixBlendMode: 'multiply' }}
           />
+          <div className="preload-track" role="progressbar" aria-label="Opening Lisan Estro" aria-valuemin={0} aria-valuemax={100}>
+            <span className="preload-fill" />
+          </div>
         </motion.div>
       )}
     </AnimatePresence>

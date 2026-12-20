@@ -1,7 +1,7 @@
 'use client';
 import dynamic from 'next/dynamic';
+import Preloader from './preloader';
 
-const Preloader = dynamic(() => import('./preloader'), { ssr: false });
 const Cursor = dynamic(() => import('./cursor'), { ssr: false });
 
 export function ClientShell() {

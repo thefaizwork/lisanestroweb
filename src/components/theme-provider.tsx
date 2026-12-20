@@ -18,24 +18,19 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
-    const stored = localStorage.getItem('le-theme') as Theme | null;
-    const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-    const initial: Theme = stored ?? (prefersDark ? 'dark' : 'light');
-    document.documentElement.setAttribute('data-theme', initial);
+    // Force light mode always
+    document.documentElement.setAttribute('data-theme', 'light');
+    document.documentElement.style.colorScheme = 'light';
     const id = requestAnimationFrame(() => {
-      setTheme(initial);
+      setTheme('light');
       setMounted(true);
     });
     return () => cancelAnimationFrame(id);
   }, []);
 
   function toggle() {
-    setTheme((prev) => {
-      const next: Theme = prev === 'light' ? 'dark' : 'light';
-      localStorage.setItem('le-theme', next);
-      document.documentElement.setAttribute('data-theme', next);
-      return next;
-    });
+    // Light mode only — toggle disabled
+    return;
   }
 
   return (

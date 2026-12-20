@@ -2,6 +2,7 @@ import { z } from 'zod';
 export const projectSchema = z.object({
   id: z.string().regex(/^[a-zA-Z0-9-]+$/), title: z.string().min(1).max(180),
   client: z.string().max(180).default(''), category: z.string().max(80).default('Creative'),
+  genre: z.enum(['Creative','Technology']).optional(),
   year: z.string().max(30).default(''), description: z.string().max(3000).default(''),
   services: z.array(z.string().max(100)).default([]), src: z.string(), type: z.enum(['image','video']),
   width: z.number().positive(), height: z.number().positive(), poster: z.string().optional(),
