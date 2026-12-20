@@ -7,19 +7,19 @@
     "year": "2026",
     "description": "",
     "services": [],
-    "src": "/api/media/435d86f4-d8a4-4823-846b-98ece89196f4/1280.mp4",
+    "src": "/media/435d86f4-d8a4-4823-846b-98ece89196f4/1280.mp4",
     "type": "video",
     "width": 1920,
     "height": 580,
-    "poster": "/api/media/435d86f4-d8a4-4823-846b-98ece89196f4/poster.webp",
+    "poster": "/media/435d86f4-d8a4-4823-846b-98ece89196f4/poster.webp",
     "variants": [
       {
-        "src": "/api/media/435d86f4-d8a4-4823-846b-98ece89196f4/640.mp4",
+        "src": "/media/435d86f4-d8a4-4823-846b-98ece89196f4/640.mp4",
         "width": 640,
         "format": "mp4"
       },
       {
-        "src": "/api/media/435d86f4-d8a4-4823-846b-98ece89196f4/1280.mp4",
+        "src": "/media/435d86f4-d8a4-4823-846b-98ece89196f4/1280.mp4",
         "width": 1280,
         "format": "mp4"
       }
@@ -40,14 +40,14 @@
     "year": "2026",
     "description": "",
     "services": [],
-    "src": "/api/media/437eb4cc-12d4-4fb4-a130-7d27d0eb9a5f/640.mp4",
+    "src": "/media/437eb4cc-12d4-4fb4-a130-7d27d0eb9a5f/640.mp4",
     "type": "video",
     "width": 512,
     "height": 512,
-    "poster": "/api/media/437eb4cc-12d4-4fb4-a130-7d27d0eb9a5f/poster.webp",
+    "poster": "/media/437eb4cc-12d4-4fb4-a130-7d27d0eb9a5f/poster.webp",
     "variants": [
       {
-        "src": "/api/media/437eb4cc-12d4-4fb4-a130-7d27d0eb9a5f/640.mp4",
+        "src": "/media/437eb4cc-12d4-4fb4-a130-7d27d0eb9a5f/640.mp4",
         "width": 512,
         "format": "mp4"
       }
@@ -68,19 +68,19 @@
     "year": "2026",
     "description": "",
     "services": [],
-    "src": "/api/media/285013b9-306f-42a9-8d31-75e4b7b60e1a/1280.mp4",
+    "src": "/media/285013b9-306f-42a9-8d31-75e4b7b60e1a/1280.mp4",
     "type": "video",
     "width": 1920,
     "height": 1080,
-    "poster": "/api/media/285013b9-306f-42a9-8d31-75e4b7b60e1a/poster.webp",
+    "poster": "/media/285013b9-306f-42a9-8d31-75e4b7b60e1a/poster.webp",
     "variants": [
       {
-        "src": "/api/media/285013b9-306f-42a9-8d31-75e4b7b60e1a/640.mp4",
+        "src": "/media/285013b9-306f-42a9-8d31-75e4b7b60e1a/640.mp4",
         "width": 640,
         "format": "mp4"
       },
       {
-        "src": "/api/media/285013b9-306f-42a9-8d31-75e4b7b60e1a/1280.mp4",
+        "src": "/media/285013b9-306f-42a9-8d31-75e4b7b60e1a/1280.mp4",
         "width": 1280,
         "format": "mp4"
       }
@@ -101,19 +101,19 @@
     "year": "2026",
     "description": "",
     "services": [],
-    "src": "/api/media/f22ef038-b154-49e5-9ae4-b206acefb615/1280.mp4",
+    "src": "/media/f22ef038-b154-49e5-9ae4-b206acefb615/1280.mp4",
     "type": "video",
     "width": 1920,
     "height": 1080,
-    "poster": "/api/media/f22ef038-b154-49e5-9ae4-b206acefb615/poster.webp",
+    "poster": "/media/f22ef038-b154-49e5-9ae4-b206acefb615/poster.webp",
     "variants": [
       {
-        "src": "/api/media/f22ef038-b154-49e5-9ae4-b206acefb615/640.mp4",
+        "src": "/media/f22ef038-b154-49e5-9ae4-b206acefb615/640.mp4",
         "width": 640,
         "format": "mp4"
       },
       {
-        "src": "/api/media/f22ef038-b154-49e5-9ae4-b206acefb615/1280.mp4",
+        "src": "/media/f22ef038-b154-49e5-9ae4-b206acefb615/1280.mp4",
         "width": 1280,
         "format": "mp4"
       }
@@ -134,19 +134,19 @@
     "year": "2026",
     "description": "",
     "services": [],
-    "src": "/api/media/e572e5ce-ff19-408f-bc99-093229eb823e/1280.mp4",
+    "src": "/media/e572e5ce-ff19-408f-bc99-093229eb823e/1280.mp4",
     "type": "video",
     "width": 1920,
     "height": 1080,
-    "poster": "/api/media/e572e5ce-ff19-408f-bc99-093229eb823e/poster.webp",
+    "poster": "/media/e572e5ce-ff19-408f-bc99-093229eb823e/poster.webp",
     "variants": [
       {
-        "src": "/api/media/e572e5ce-ff19-408f-bc99-093229eb823e/640.mp4",
+        "src": "/media/e572e5ce-ff19-408f-bc99-093229eb823e/640.mp4",
         "width": 640,
         "format": "mp4"
       },
       {
-        "src": "/api/media/e572e5ce-ff19-408f-bc99-093229eb823e/1280.mp4",
+        "src": "/media/e572e5ce-ff19-408f-bc99-093229eb823e/1280.mp4",
         "width": 1280,
         "format": "mp4"
       }
@@ -167,48 +167,48 @@
     "year": "2026",
     "description": "",
     "services": [],
-    "src": "/api/media/3a8ca5c4-c73b-4971-99b9-598c3fee8fcd/1920.webp",
+    "src": "/media/3a8ca5c4-c73b-4971-99b9-598c3fee8fcd/1920.webp",
     "type": "image",
     "width": 1920,
     "height": 500,
     "variants": [
       {
-        "src": "/api/media/3a8ca5c4-c73b-4971-99b9-598c3fee8fcd/480.webp",
+        "src": "/media/3a8ca5c4-c73b-4971-99b9-598c3fee8fcd/480.webp",
         "width": 480,
         "format": "webp"
       },
       {
-        "src": "/api/media/3a8ca5c4-c73b-4971-99b9-598c3fee8fcd/480.avif",
+        "src": "/media/3a8ca5c4-c73b-4971-99b9-598c3fee8fcd/480.avif",
         "width": 480,
         "format": "avif"
       },
       {
-        "src": "/api/media/3a8ca5c4-c73b-4971-99b9-598c3fee8fcd/960.webp",
+        "src": "/media/3a8ca5c4-c73b-4971-99b9-598c3fee8fcd/960.webp",
         "width": 960,
         "format": "webp"
       },
       {
-        "src": "/api/media/3a8ca5c4-c73b-4971-99b9-598c3fee8fcd/960.avif",
+        "src": "/media/3a8ca5c4-c73b-4971-99b9-598c3fee8fcd/960.avif",
         "width": 960,
         "format": "avif"
       },
       {
-        "src": "/api/media/3a8ca5c4-c73b-4971-99b9-598c3fee8fcd/1600.webp",
+        "src": "/media/3a8ca5c4-c73b-4971-99b9-598c3fee8fcd/1600.webp",
         "width": 1600,
         "format": "webp"
       },
       {
-        "src": "/api/media/3a8ca5c4-c73b-4971-99b9-598c3fee8fcd/1600.avif",
+        "src": "/media/3a8ca5c4-c73b-4971-99b9-598c3fee8fcd/1600.avif",
         "width": 1600,
         "format": "avif"
       },
       {
-        "src": "/api/media/3a8ca5c4-c73b-4971-99b9-598c3fee8fcd/1920.webp",
+        "src": "/media/3a8ca5c4-c73b-4971-99b9-598c3fee8fcd/1920.webp",
         "width": 1920,
         "format": "webp"
       },
       {
-        "src": "/api/media/3a8ca5c4-c73b-4971-99b9-598c3fee8fcd/1920.avif",
+        "src": "/media/3a8ca5c4-c73b-4971-99b9-598c3fee8fcd/1920.avif",
         "width": 1920,
         "format": "avif"
       }
@@ -229,19 +229,19 @@
     "year": "2026",
     "description": "",
     "services": [],
-    "src": "/api/media/66dd14dc-3ab1-40b9-8e39-07b0b664a8e8/1280.mp4",
+    "src": "/media/66dd14dc-3ab1-40b9-8e39-07b0b664a8e8/1280.mp4",
     "type": "video",
     "width": 1920,
     "height": 1080,
-    "poster": "/api/media/66dd14dc-3ab1-40b9-8e39-07b0b664a8e8/poster.webp",
+    "poster": "/media/66dd14dc-3ab1-40b9-8e39-07b0b664a8e8/poster.webp",
     "variants": [
       {
-        "src": "/api/media/66dd14dc-3ab1-40b9-8e39-07b0b664a8e8/640.mp4",
+        "src": "/media/66dd14dc-3ab1-40b9-8e39-07b0b664a8e8/640.mp4",
         "width": 640,
         "format": "mp4"
       },
       {
-        "src": "/api/media/66dd14dc-3ab1-40b9-8e39-07b0b664a8e8/1280.mp4",
+        "src": "/media/66dd14dc-3ab1-40b9-8e39-07b0b664a8e8/1280.mp4",
         "width": 1280,
         "format": "mp4"
       }
@@ -262,19 +262,19 @@
     "year": "2026",
     "description": "",
     "services": [],
-    "src": "/api/media/c5fc280f-21ba-46c5-b7f8-a503d6b0e935/1280.mp4",
+    "src": "/media/c5fc280f-21ba-46c5-b7f8-a503d6b0e935/1280.mp4",
     "type": "video",
     "width": 1920,
     "height": 1080,
-    "poster": "/api/media/c5fc280f-21ba-46c5-b7f8-a503d6b0e935/poster.webp",
+    "poster": "/media/c5fc280f-21ba-46c5-b7f8-a503d6b0e935/poster.webp",
     "variants": [
       {
-        "src": "/api/media/c5fc280f-21ba-46c5-b7f8-a503d6b0e935/640.mp4",
+        "src": "/media/c5fc280f-21ba-46c5-b7f8-a503d6b0e935/640.mp4",
         "width": 640,
         "format": "mp4"
       },
       {
-        "src": "/api/media/c5fc280f-21ba-46c5-b7f8-a503d6b0e935/1280.mp4",
+        "src": "/media/c5fc280f-21ba-46c5-b7f8-a503d6b0e935/1280.mp4",
         "width": 1280,
         "format": "mp4"
       }
@@ -295,19 +295,19 @@
     "year": "2026",
     "description": "",
     "services": [],
-    "src": "/api/media/0f6fcf18-1f01-414d-9b0d-1c39c077a50a/1280.mp4",
+    "src": "/media/0f6fcf18-1f01-414d-9b0d-1c39c077a50a/1280.mp4",
     "type": "video",
     "width": 1920,
     "height": 1080,
-    "poster": "/api/media/0f6fcf18-1f01-414d-9b0d-1c39c077a50a/poster.webp",
+    "poster": "/media/0f6fcf18-1f01-414d-9b0d-1c39c077a50a/poster.webp",
     "variants": [
       {
-        "src": "/api/media/0f6fcf18-1f01-414d-9b0d-1c39c077a50a/640.mp4",
+        "src": "/media/0f6fcf18-1f01-414d-9b0d-1c39c077a50a/640.mp4",
         "width": 640,
         "format": "mp4"
       },
       {
-        "src": "/api/media/0f6fcf18-1f01-414d-9b0d-1c39c077a50a/1280.mp4",
+        "src": "/media/0f6fcf18-1f01-414d-9b0d-1c39c077a50a/1280.mp4",
         "width": 1280,
         "format": "mp4"
       }
@@ -328,11 +328,11 @@
     "year": "2026",
     "description": "",
     "services": [],
-    "src": "/api/media/25300b68-c30a-44ec-894b-31f7d13c75ff/animated.gif",
+    "src": "/media/25300b68-c30a-44ec-894b-31f7d13c75ff/animated.gif",
     "type": "image",
     "width": 512,
     "height": 512,
-    "poster": "/api/media/25300b68-c30a-44ec-894b-31f7d13c75ff/poster.webp",
+    "poster": "/media/25300b68-c30a-44ec-894b-31f7d13c75ff/poster.webp",
     "variants": [],
     "animated": true,
     "original": "25300b68-c30a-44ec-894b-31f7d13c75ff.gif",
@@ -350,11 +350,11 @@
     "year": "2026",
     "description": "",
     "services": [],
-    "src": "/api/media/dff82aee-3f70-43b3-a759-01f652c03026/animated.gif",
+    "src": "/media/dff82aee-3f70-43b3-a759-01f652c03026/animated.gif",
     "type": "image",
     "width": 854,
     "height": 480,
-    "poster": "/api/media/dff82aee-3f70-43b3-a759-01f652c03026/poster.webp",
+    "poster": "/media/dff82aee-3f70-43b3-a759-01f652c03026/poster.webp",
     "variants": [],
     "animated": true,
     "original": "dff82aee-3f70-43b3-a759-01f652c03026.gif",
@@ -372,19 +372,19 @@
     "year": "2026",
     "description": "",
     "services": [],
-    "src": "/api/media/39d1e14e-9949-46d5-9a36-e743be8fca0c/1280.mp4",
+    "src": "/media/39d1e14e-9949-46d5-9a36-e743be8fca0c/1280.mp4",
     "type": "video",
     "width": 1920,
     "height": 1080,
-    "poster": "/api/media/39d1e14e-9949-46d5-9a36-e743be8fca0c/poster.webp",
+    "poster": "/media/39d1e14e-9949-46d5-9a36-e743be8fca0c/poster.webp",
     "variants": [
       {
-        "src": "/api/media/39d1e14e-9949-46d5-9a36-e743be8fca0c/640.mp4",
+        "src": "/media/39d1e14e-9949-46d5-9a36-e743be8fca0c/640.mp4",
         "width": 640,
         "format": "mp4"
       },
       {
-        "src": "/api/media/39d1e14e-9949-46d5-9a36-e743be8fca0c/1280.mp4",
+        "src": "/media/39d1e14e-9949-46d5-9a36-e743be8fca0c/1280.mp4",
         "width": 1280,
         "format": "mp4"
       }
@@ -405,14 +405,14 @@
     "year": "2026",
     "description": "",
     "services": [],
-    "src": "/api/media/29e0eed4-52cd-4305-aaa9-646fe8223228/640.mp4",
+    "src": "/media/29e0eed4-52cd-4305-aaa9-646fe8223228/640.mp4",
     "type": "video",
     "width": 512,
     "height": 512,
-    "poster": "/api/media/29e0eed4-52cd-4305-aaa9-646fe8223228/poster.webp",
+    "poster": "/media/29e0eed4-52cd-4305-aaa9-646fe8223228/poster.webp",
     "variants": [
       {
-        "src": "/api/media/29e0eed4-52cd-4305-aaa9-646fe8223228/640.mp4",
+        "src": "/media/29e0eed4-52cd-4305-aaa9-646fe8223228/640.mp4",
         "width": 512,
         "format": "mp4"
       }
@@ -433,48 +433,48 @@
     "year": "2026",
     "description": "",
     "services": [],
-    "src": "/api/media/670dba1a-f287-4e5f-aed4-eac58def8049/1920.webp",
+    "src": "/media/670dba1a-f287-4e5f-aed4-eac58def8049/1920.webp",
     "type": "image",
     "width": 1920,
     "height": 500,
     "variants": [
       {
-        "src": "/api/media/670dba1a-f287-4e5f-aed4-eac58def8049/480.webp",
+        "src": "/media/670dba1a-f287-4e5f-aed4-eac58def8049/480.webp",
         "width": 480,
         "format": "webp"
       },
       {
-        "src": "/api/media/670dba1a-f287-4e5f-aed4-eac58def8049/480.avif",
+        "src": "/media/670dba1a-f287-4e5f-aed4-eac58def8049/480.avif",
         "width": 480,
         "format": "avif"
       },
       {
-        "src": "/api/media/670dba1a-f287-4e5f-aed4-eac58def8049/960.webp",
+        "src": "/media/670dba1a-f287-4e5f-aed4-eac58def8049/960.webp",
         "width": 960,
         "format": "webp"
       },
       {
-        "src": "/api/media/670dba1a-f287-4e5f-aed4-eac58def8049/960.avif",
+        "src": "/media/670dba1a-f287-4e5f-aed4-eac58def8049/960.avif",
         "width": 960,
         "format": "avif"
       },
       {
-        "src": "/api/media/670dba1a-f287-4e5f-aed4-eac58def8049/1600.webp",
+        "src": "/media/670dba1a-f287-4e5f-aed4-eac58def8049/1600.webp",
         "width": 1600,
         "format": "webp"
       },
       {
-        "src": "/api/media/670dba1a-f287-4e5f-aed4-eac58def8049/1600.avif",
+        "src": "/media/670dba1a-f287-4e5f-aed4-eac58def8049/1600.avif",
         "width": 1600,
         "format": "avif"
       },
       {
-        "src": "/api/media/670dba1a-f287-4e5f-aed4-eac58def8049/1920.webp",
+        "src": "/media/670dba1a-f287-4e5f-aed4-eac58def8049/1920.webp",
         "width": 1920,
         "format": "webp"
       },
       {
-        "src": "/api/media/670dba1a-f287-4e5f-aed4-eac58def8049/1920.avif",
+        "src": "/media/670dba1a-f287-4e5f-aed4-eac58def8049/1920.avif",
         "width": 1920,
         "format": "avif"
       }
@@ -495,19 +495,19 @@
     "year": "2026",
     "description": "",
     "services": [],
-    "src": "/api/media/7e58aa14-576f-4908-bdd7-9569b59c0f6b/1280.mp4",
+    "src": "/media/7e58aa14-576f-4908-bdd7-9569b59c0f6b/1280.mp4",
     "type": "video",
     "width": 1080,
     "height": 1920,
-    "poster": "/api/media/7e58aa14-576f-4908-bdd7-9569b59c0f6b/poster.webp",
+    "poster": "/media/7e58aa14-576f-4908-bdd7-9569b59c0f6b/poster.webp",
     "variants": [
       {
-        "src": "/api/media/7e58aa14-576f-4908-bdd7-9569b59c0f6b/640.mp4",
+        "src": "/media/7e58aa14-576f-4908-bdd7-9569b59c0f6b/640.mp4",
         "width": 640,
         "format": "mp4"
       },
       {
-        "src": "/api/media/7e58aa14-576f-4908-bdd7-9569b59c0f6b/1280.mp4",
+        "src": "/media/7e58aa14-576f-4908-bdd7-9569b59c0f6b/1280.mp4",
         "width": 1080,
         "format": "mp4"
       }
@@ -528,11 +528,11 @@
     "year": "2026",
     "description": "",
     "services": [],
-    "src": "/api/media/bba4c1e5-0e07-4af7-8129-f234fb04efc7/animated.gif",
+    "src": "/media/bba4c1e5-0e07-4af7-8129-f234fb04efc7/animated.gif",
     "type": "image",
     "width": 668,
     "height": 445,
-    "poster": "/api/media/bba4c1e5-0e07-4af7-8129-f234fb04efc7/poster.webp",
+    "poster": "/media/bba4c1e5-0e07-4af7-8129-f234fb04efc7/poster.webp",
     "variants": [],
     "animated": true,
     "original": "bba4c1e5-0e07-4af7-8129-f234fb04efc7.gif",
@@ -550,19 +550,19 @@
     "year": "2026",
     "description": "",
     "services": [],
-    "src": "/api/media/10060c7f-21cc-4d80-9c0f-2b1f4bb2cb1f/1280.mp4",
+    "src": "/media/10060c7f-21cc-4d80-9c0f-2b1f4bb2cb1f/1280.mp4",
     "type": "video",
     "width": 1080,
     "height": 1920,
-    "poster": "/api/media/10060c7f-21cc-4d80-9c0f-2b1f4bb2cb1f/poster.webp",
+    "poster": "/media/10060c7f-21cc-4d80-9c0f-2b1f4bb2cb1f/poster.webp",
     "variants": [
       {
-        "src": "/api/media/10060c7f-21cc-4d80-9c0f-2b1f4bb2cb1f/640.mp4",
+        "src": "/media/10060c7f-21cc-4d80-9c0f-2b1f4bb2cb1f/640.mp4",
         "width": 640,
         "format": "mp4"
       },
       {
-        "src": "/api/media/10060c7f-21cc-4d80-9c0f-2b1f4bb2cb1f/1280.mp4",
+        "src": "/media/10060c7f-21cc-4d80-9c0f-2b1f4bb2cb1f/1280.mp4",
         "width": 1080,
         "format": "mp4"
       }
@@ -583,19 +583,19 @@
     "year": "2026",
     "description": "",
     "services": [],
-    "src": "/api/media/9abe1e77-5c73-45d2-a489-6c05795528ee/1280.mp4",
+    "src": "/media/9abe1e77-5c73-45d2-a489-6c05795528ee/1280.mp4",
     "type": "video",
     "width": 1920,
     "height": 1080,
-    "poster": "/api/media/9abe1e77-5c73-45d2-a489-6c05795528ee/poster.webp",
+    "poster": "/media/9abe1e77-5c73-45d2-a489-6c05795528ee/poster.webp",
     "variants": [
       {
-        "src": "/api/media/9abe1e77-5c73-45d2-a489-6c05795528ee/640.mp4",
+        "src": "/media/9abe1e77-5c73-45d2-a489-6c05795528ee/640.mp4",
         "width": 640,
         "format": "mp4"
       },
       {
-        "src": "/api/media/9abe1e77-5c73-45d2-a489-6c05795528ee/1280.mp4",
+        "src": "/media/9abe1e77-5c73-45d2-a489-6c05795528ee/1280.mp4",
         "width": 1280,
         "format": "mp4"
       }
@@ -616,19 +616,19 @@
     "year": "2026",
     "description": "",
     "services": [],
-    "src": "/api/media/c91f2473-0e10-4d69-9f8d-a52a88ef3f35/1280.mp4",
+    "src": "/media/c91f2473-0e10-4d69-9f8d-a52a88ef3f35/1280.mp4",
     "type": "video",
     "width": 1920,
     "height": 488,
-    "poster": "/api/media/c91f2473-0e10-4d69-9f8d-a52a88ef3f35/poster.webp",
+    "poster": "/media/c91f2473-0e10-4d69-9f8d-a52a88ef3f35/poster.webp",
     "variants": [
       {
-        "src": "/api/media/c91f2473-0e10-4d69-9f8d-a52a88ef3f35/640.mp4",
+        "src": "/media/c91f2473-0e10-4d69-9f8d-a52a88ef3f35/640.mp4",
         "width": 640,
         "format": "mp4"
       },
       {
-        "src": "/api/media/c91f2473-0e10-4d69-9f8d-a52a88ef3f35/1280.mp4",
+        "src": "/media/c91f2473-0e10-4d69-9f8d-a52a88ef3f35/1280.mp4",
         "width": 1280,
         "format": "mp4"
       }
