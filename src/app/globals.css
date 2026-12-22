@@ -1,5 +1,5 @@
 @import "tailwindcss";
-@theme { --font-sans:'Manrope Variable',Arial,sans-serif; --font-display:'Playfair Display Variable',Georgia,serif; }
+@theme inline { --font-sans:var(--font-manrope),Arial,sans-serif; --font-display:var(--font-playfair),Georgia,serif; }
 :root{--paper:#f5f0eb;--ink:#1a1714;--muted:#8a827a;--line:#ddd6ce;--blue:#2a5ec4;--pink:#d42460;--gold:#e8960a;--ease:cubic-bezier(.165,.84,.44,1)}
 *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:112px}body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--font-sans);font-size:14px}button,a,input,textarea,select{-webkit-tap-highlight-color:transparent}button,input,textarea,select{font:inherit}button,a{color:inherit}button{cursor:pointer}button{border:0;background:none}a{text-decoration:none}a:hover{color:var(--blue)}button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid var(--blue);outline-offset:5px}::selection{background:#f5c6d8;color:#1a1714}h1,h2,h3,p{margin:0}img,video{max-width:100%;display:block}button:disabled{opacity:.45;cursor:wait}
 .site-shell{padding:0 28px;max-width:2400px;margin:auto}
@@ -165,3 +165,11 @@ dialog::backdrop{background:rgba(245,240,235,0.85);backdrop-filter:blur(8px)}
 .navigation nav{justify-content:center;gap:8px;max-width:none}.navigation nav a{padding:10px 15px;border-radius:12px;font-size:13px;transition:background .18s,color .18s}.navigation nav a:hover{background:#eee8e0}
 .navigation .menu-button{padding:10px 14px;gap:10px;border:1px solid var(--line);border-radius:12px;background:#fff}
 @media(max-width:700px){.navigation{height:62px;top:8px;margin-top:8px;padding:0 10px 0 6px;border-radius:17px}.navigation .brand-mark{width:42px;height:42px}.navigation .menu-button{padding:7px 10px}}
+
+/* Custom scrollbar: page, dialogs and every scrollable panel. */
+::-webkit-scrollbar{width:12px;height:12px}
+::-webkit-scrollbar-track{background:var(--paper);border-left:1px solid var(--line)}
+::-webkit-scrollbar-thumb{min-height:48px;border:3px solid var(--paper);border-radius:999px;background:linear-gradient(180deg,var(--blue),var(--pink))}
+::-webkit-scrollbar-thumb:hover{background:linear-gradient(180deg,#204ca7,#b61f58)}
+::-webkit-scrollbar-corner{background:var(--paper)}
+@supports not selector(::-webkit-scrollbar){*{scrollbar-width:thin;scrollbar-color:var(--blue) var(--paper)}}

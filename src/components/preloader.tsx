@@ -18,7 +18,7 @@ export default function Preloader() {
     const timer = setTimeout(() => {
       timerDone = true;
       tryHide();
-    }, 2000);
+    }, 600);
 
     function onLoad() {
       loaded = true;
@@ -59,7 +59,7 @@ export default function Preloader() {
           }}
         >
           <img
-            src="/brand/logo-blend.png"
+            src="/brand/logo-blend-sm.webp"
             alt="Lisan Estro"
             width={120}
             height={180}

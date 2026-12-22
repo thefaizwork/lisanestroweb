@@ -5,7 +5,7 @@ import sharp from 'sharp';
 const base=process.env.TEST_URL||'http://127.0.0.1:3000';
 const env=await readFile('.env.local','utf8');const password=env.match(/^ADMIN_PASSWORD=(.+)$/m)?.[1].trim();
 const page=await fetch(base);assert.equal(page.status,200);assert.match(await page.text(),/Ideas with edge/);
-const unauthorized=await fetch(`${base}/api/projects`,{method:'PATCH',headers:{Origin:base,'Content-Type':'application/json'},body:'[]'});assert.equal(unauthorized.status,400);
+const unauthorized=await fetch(`${base}/api/projects`,{method:'PATCH',headers:{Origin:base,'Content-Type':'application/json'},body:'[]'});assert.equal(unauthorized.status,401);
 const login=await fetch(`${base}/api/auth`,{method:'POST',headers:{Origin:base,'Content-Type':'application/json'},body:JSON.stringify({password})});assert.equal(login.status,200);const cookie=login.headers.get('set-cookie').split(';')[0];
 const headers={Origin:base,Cookie:cookie};
 await sharp({create:{width:2400,height:1600,channels:3,background:'#0566a2'}}).png().toFile('data/test-fixtures/large.png');

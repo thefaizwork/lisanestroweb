@@ -60,10 +60,8 @@ export function Gallery({ initial }: { initial: Project[] }) {
           })
           .catch(() => {});
     };
-    const timer = setInterval(refresh, 15000);
     window.addEventListener('focus', refresh);
     return () => {
-      clearInterval(timer);
       window.removeEventListener('focus', refresh);
     };
   }, []);

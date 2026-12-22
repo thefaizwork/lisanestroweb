@@ -1,11 +1,11 @@
 'use client';
 import { useEffect, useRef, useState } from 'react';
-import { AnimatePresence, motion, useInView } from 'motion/react';
+import { AnimatePresence, animate, motion, useInView } from 'motion/react';
 import { useReducedMotion } from './use-reduced-motion';
-import { animate } from 'animejs';
 import { site } from '@/lib/config';
 import { Magnetic } from './magnetic';
-import { ContactForm } from './contact-form';
+import { ContactForm, type ContactMode } from './contact-form';
+import { CalendarIcon, DiscordIcon } from './icons';
 
 export function Navigation() {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -56,15 +56,14 @@ export function Navigation() {
     <>
       <header className={`navigation ${scrolled ? 'is-scrolled' : ''}`}>
         <a className="brand" href="#top" aria-label="Lisan Estro home">
-          <img className="brand-mark" src="/brand/le-logo.png" alt="" />
+          <img className="brand-mark" src="/brand/le-mark.webp" width="72" height="108" alt="" />
           <span>lisan estro<span className="brand-dot">®</span></span>
         </a>
         <nav aria-label="Main navigation">
           <a href="#work">Work</a>
-          <a href="#agency">Agency</a>
-          <a href="#services">Services</a>
+                    <a href="#services">Services</a>
           <a href="#contact">Let&apos;s talk ↗</a>
-          <a className="nav-discord" href={site.discord} target="_blank" rel="noopener noreferrer">Discord ↗</a>
+          <a className="nav-discord" href={site.discord} target="_blank" rel="noopener noreferrer"><DiscordIcon className="discord-icon" /> Discord</a>
         </nav>
         <Magnetic>
           <button className="menu-button" onClick={() => setMenuOpen(true)} aria-label="Open menu">
@@ -73,16 +72,10 @@ export function Navigation() {
         </Magnetic>
       </header>
 
-      <a
-        className="quote-float"
-        href={site.discord}
-        target="_blank"
-        rel="noopener noreferrer"
-        aria-label="Request a quote on Discord (opens in a new tab)"
-      >
-        <span className="quote-float-icon" aria-hidden="true">↗</span>
-        <span>Request a quote<small>via Discord</small></span>
-      </a>
+      <button type="button" className="quote-float" onClick={() => window.dispatchEvent(new CustomEvent('open-contact', { detail: 'call' }))} aria-haspopup="dialog">
+        <span className="quote-float-icon" aria-hidden="true"><CalendarIcon className="calendar-icon" /></span>
+        <span>Book a call<small>Pick a time</small></span>
+      </button>
 
       <AnimatePresence>
         {menuOpen && (
@@ -128,7 +121,7 @@ export function Navigation() {
                 <button autoFocus onClick={() => setMenuOpen(false)} aria-label="Close menu">Close <span aria-hidden="true">×</span></button>
               </div>
               <nav>
-                  {['Work', 'Agency', 'Services', 'Contact'].map((label, i) => (
+                  {['Work', 'Services', 'Contact'].map((label, i) => (
                   <motion.a
                     key={label}
                     href={`#${label.toLowerCase()}`}
@@ -144,7 +137,7 @@ export function Navigation() {
                   </motion.a>
                 ))}
                 <a className="menu-discord" href={site.discord} target="_blank" rel="noopener noreferrer" onClick={() => setMenuOpen(false)}>
-                  Discord <span aria-hidden="true">↗</span>
+                  <span><DiscordIcon className="discord-icon" /> Discord</span><span aria-hidden="true">&#8599;</span>
                 </a>
               </nav>
             </motion.div>
@@ -162,7 +155,7 @@ export function Hero() {
 
   function glow() {
     if (!reduced && accent.current)
-      animate(accent.current, { opacity: [0.35, 1], duration: 700, ease: 'outQuart' });
+      animate(accent.current, { opacity: [0.35, 1] }, { duration: 0.7, ease: [0.25, 1, 0.5, 1] });
   }
 
   const ease: [number, number, number, number] = [0.165, 0.84, 0.44, 1];
@@ -228,7 +221,7 @@ export function Hero() {
           <p>Have a project? Drop a brief.<br />Even a rough one is fine.</p>
           <div className="status"><i />Open to collaborations</div>
           <div className="mini-mark">
-            <img src="/brand/le-logo.png" alt="Lisan Estro monogram" width="400" height="600" />
+            <img src="/brand/le-logo.webp" alt="Lisan Estro monogram" width="400" height="600" />
           </div>
         </div>
       </div>
@@ -288,6 +281,15 @@ export function Services() {
 
 export function Footer() {
   const dialog = useRef<HTMLDialogElement>(null);
+  const [mode, setMode] = useState<ContactMode>('brief');
+  useEffect(() => {
+    const open = (event: Event) => {
+      setMode((event as CustomEvent).detail === 'call' ? 'call' : 'brief');
+      if (!dialog.current?.open) dialog.current?.showModal();
+    };
+    window.addEventListener('open-contact', open);
+    return () => window.removeEventListener('open-contact', open);
+  }, []);
   const reduced = useReducedMotion();
   const ctaRef = useRef(null);
   const ctaInView = useInView(ctaRef, { once: true, amount: 0.15 });
@@ -322,13 +324,13 @@ export function Footer() {
           aria-label="Start a project conversation"
         >
           <span className="contact-side-top">A thought worth making <span aria-hidden="true">↗</span></span>
-          <img src="/brand/logo-blend.png" alt="" width="1024" height="1536" loading="lazy" />
+          <img src="/brand/logo-blend.webp" alt="" width="1024" height="1536" loading="lazy" />
           <span className="contact-side-bottom">Make it real.<small>Start a conversation ↗</small></span>
         </motion.button>
       </div>
       <div className="footer-bottom">
         <a href="#top" className="brand">
-          <img className="brand-mark" src="/brand/le-logo.png" alt="" />
+          <img className="brand-mark" src="/brand/le-mark.webp" width="72" height="108" alt="" />
           lisan estro®
         </a>
         {site.socials.length > 0 && <div>{site.socials.map(s => <a key={s.label} href={s.url}>{s.label} ↗</a>)}</div>}
@@ -344,7 +346,7 @@ export function Footer() {
         </div>
         <h2>Tell us what<br />you have in mind.</h2>
         {site.email && <a className="contact-email" href={`mailto:${site.email}`}>{site.email} ↗</a>}
-        <ContactForm />
+        <ContactForm mode={mode} onModeChange={setMode} />
       </dialog>
     </footer>
   );

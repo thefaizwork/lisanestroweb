@@ -20,6 +20,6 @@ Central typed project manifest, original uploads outside public assets, derived 
 - Hue: translate observed brand characteristics into documented tokens. https://hueapp.io/
 - Motion: React transitions and reduced-motion integration. https://motion.dev/docs/react-installation
 - Motion Primitives: official site/docs attempted but unavailable to the web tool; do not claim installed components.
-- Anime.js: isolated brand accent animation. https://animejs.com/documentation/
+- Motion `animate`: isolated brand accent animation.
 - Open Peeps: evaluated; illustration style would dilute the supplied monogram identity. Omitted.
 - 3dicons: evaluated; decorative stock objects would compete with project media. Omitted.

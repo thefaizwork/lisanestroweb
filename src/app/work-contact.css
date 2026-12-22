@@ -94,3 +94,15 @@
   .intro-contact .mini-mark{display:none}
   .archive-note{padding-left:14px;margin:8px 0 22px}
 }
+.discord-icon{width:1.05em;height:1.05em;fill:currentColor;vertical-align:-.17em;margin-right:.3em;display:inline-block}
+.menu-discord .discord-icon{width:.7em;height:.7em;vertical-align:-.05em}
+.calendar-icon{width:18px;height:18px}
+.form-tabs{display:flex;gap:8px;margin-bottom:18px}
+.form-tabs button{flex:1;padding:10px 12px;border:1px solid var(--line);border-radius:999px;font-size:13px;font-weight:700}
+.form-tabs button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.field-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:520px){.field-row{grid-template-columns:1fr}}
+.contact-form .field select{border-radius:8px;background:rgba(255,255,255,.35);font-size:15px}
+.quote-float{cursor:pointer;font-family:inherit;text-align:left}
+.cal-booker{width:100%;height:min(620px,64dvh);overflow:auto;border:1px solid var(--line);border-radius:12px;background:#fff}
+.cal-fallback{display:inline-block;margin-top:12px;font-size:12px;color:var(--blue)}
