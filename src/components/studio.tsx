@@ -1,6 +1,7 @@
 'use client';
 import { useEffect, useRef, useState } from 'react';
-import { AnimatePresence, motion, useInView, useReducedMotion } from 'motion/react';
+import { AnimatePresence, motion, useInView } from 'motion/react';
+import { useReducedMotion } from './use-reduced-motion';
 import { animate } from 'animejs';
 import { site } from '@/lib/config';
 import { Magnetic } from './magnetic';
@@ -176,7 +177,7 @@ export function Hero() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.3, ease }}
           >
-            Independent creative &amp; technology studio
+            Independent creative studio
           </motion.div>
           <h1>
             <motion.div
@@ -212,26 +213,16 @@ export function Hero() {
           </motion.div>
         </div>
 
-        <motion.div
-          className="intro-notes"
-          initial={reduced ? false : { opacity: 0, x: 20 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{ duration: 0.6, delay: 0.5, ease }}
-        >
+        <div className="intro-notes">
           <div className="eyebrow rule">How the work gets made</div>
           {site.beliefs.map((belief, i) => (
             <p key={belief}>
               <span>({i + 1})</span> {belief}
             </p>
           ))}
-        </motion.div>
+        </div>
 
-        <motion.div
-          className="intro-contact"
-          initial={reduced ? false : { opacity: 0, x: 20 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{ duration: 0.6, delay: 0.6, ease }}
-        >
+        <div className="intro-contact">
           <div className="eyebrow rule">Get in touch</div>
           <a className="highlight-link" href="#contact">Send a brief ↗</a>
           <p>Have a project? Drop a brief.<br />Even a rough one is fine.</p>
@@ -239,7 +230,7 @@ export function Hero() {
           <div className="mini-mark">
             <img src="/brand/le-logo.png" alt="Lisan Estro monogram" width="400" height="600" />
           </div>
-        </motion.div>
+        </div>
       </div>
 
 
@@ -257,7 +248,7 @@ export function Services() {
     <section id="services" className="services-section">
       <div className="section-label">
         <span>Services</span>
-        <span>Creativity × Technology</span>
+        <span>Design &amp; motion</span>
       </div>
       <div className="services-layout">
         <motion.h2
@@ -269,7 +260,7 @@ export function Services() {
           Good ideas.<br />Beautifully<br /><em>put to work.</em>
         </motion.h2>
         <div>
-          {[{ name: 'Creative', items: site.creative }, { name: 'Technology', items: site.technology }].map(
+          {site.services.map(
             (group, i) => (
               <motion.div
                 key={group.name}

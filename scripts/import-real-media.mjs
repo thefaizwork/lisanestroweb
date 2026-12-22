@@ -1,10 +1,3 @@
-/**
- * import-real-media.mjs
- * Clears all mock/demo projects and imports real media files
- * into the portfolio, running them through the full processMedia pipeline.
- *
- * Usage: node scripts/import-real-media.mjs
- */
 
 import { mkdir, copyFile, writeFile, rm } from 'node:fs/promises';
 import { execFile } from 'node:child_process';
@@ -24,35 +17,32 @@ const mediaDir = path.join(dataDir, 'media');
 const FFMPEG = process.env.FFMPEG_PATH || 'ffmpeg';
 const FFPROBE = process.env.FFPROBE_PATH || 'ffprobe';
 
-// ── Source files ──────────────────────────────────────────────────────────────
 const SOURCE_DIR = 'C:\\Users\\FAIZAN\\Downloads\\drive-download-20261219T143934Z-1-001';
 
 const FILES = [
-  { file: '512.mp4',          title: 'Digital Signal',        category: 'Motion Graphics' },
-  { file: 'asd.mp4',          title: 'Visual Study I',        category: 'Motion' },
-  { file: 'asfa.mp4',         title: 'Visual Study II',       category: 'Motion' },
-  { file: 'asfafa.mp4',       title: 'Visual Study III',      category: 'Motion' },
-  { file: 'asfsaffa.mp4',     title: 'Visual Study IV',       category: 'Motion' },
-  { file: 'Banner 1.mp4',     title: 'Banner One',            category: 'Digital Campaigns' },
-  { file: 'BANNER FRESH.mp4', title: 'Fresh Banner',          category: 'Digital Campaigns' },
-  { file: 'banner.gif',       title: 'Animated Banner',       category: 'Motion Graphics' },
-  { file: 'banner.mp4',       title: 'Banner Film',           category: 'Video Editing' },
-  { file: 'banner_1.mp4',     title: 'Banner Series',         category: 'Digital Campaigns' },
-  { file: 'Comp 1.mp4',       title: 'Composition One',       category: 'Motion Graphics' },
-  { file: 'Final Render.mp4', title: 'Final Render',          category: 'Motion Graphics' },
-  { file: 'gif.gif',          title: 'Loop Study',            category: 'Motion' },
-  { file: 'selearity.gif',    title: 'Selearity',             category: 'Brand Identity' },
-  { file: 'sign.mp4',         title: 'Sign',                  category: 'Video Editing' },
-  { file: 'signature.mp4',    title: 'Signature',             category: 'Brand Identity' },
-  { file: 'slot bots.jpg',    title: 'Slot Bots',             category: 'Graphic Design' },
-  { file: 'TUT.mp4',          title: 'TUT',                   category: 'Video Editing' },
-  { file: 'Untitled-1.jpg',   title: 'Untitled',              category: 'Graphic Design' },
+  { file: '512.mp4',          title: 'Logo Animation 01',        category: 'Logos' },
+  { file: 'asd.mp4',          title: 'Banner Design 02',        category: 'Banners' },
+  { file: 'asfa.mp4',         title: 'Banner Design 09',       category: 'Banners' },
+  { file: 'asfafa.mp4',       title: 'Banner Design 03',      category: 'Banners' },
+  { file: 'asfsaffa.mp4',     title: 'Banner Design 06',       category: 'Banners' },
+  { file: 'Banner 1.mp4',     title: 'Short-form Edit 02',            category: 'Shorts' },
+  { file: 'BANNER FRESH.mp4', title: 'Short-form Edit 03',          category: 'Shorts' },
+  { file: 'banner.gif',       title: 'Banner Design 11',       category: 'Banners' },
+  { file: 'banner.mp4',       title: 'Banner Design 07',           category: 'Banners' },
+  { file: 'banner_1.mp4',     title: 'Banner Design 04',         category: 'Banners' },
+  { file: 'Comp 1.mp4',       title: 'Logo Animation 03',       category: 'Logos' },
+  { file: 'Final Render.mp4', title: 'Logo Animation 04',          category: 'Logos' },
+  { file: 'gif.gif',          title: 'Banner Design 08',            category: 'Banners' },
+  { file: 'selearity.gif',    title: 'Logo Animation 02',             category: 'Logos' },
+  { file: 'sign.mp4',         title: 'Banner Design 12',                  category: 'Banners' },
+  { file: 'signature.mp4',    title: 'Banner Design 01',             category: 'Banners' },
+  { file: 'slot bots.jpg',    title: 'Banner Design 05',             category: 'Banners' },
+  { file: 'TUT.mp4',          title: 'Short-form Edit 01',                   category: 'Shorts' },
+  { file: 'Untitled-1.jpg',   title: 'Banner Design 10',              category: 'Banners' },
 ];
 
-// First 3 are featured, rest go to archive
 const FEATURED_COUNT = 3;
 
-// ── Helpers ───────────────────────────────────────────────────────────────────
 
 function url(id, name) {
   return `/api/media/${id}/${name}`;
@@ -135,7 +125,6 @@ async function processImage(id, inputPath, directory) {
     };
   }
 
-  // Static image — generate responsive variants
   const variants = [];
   const sizes = [480, 960, 1600].filter(v => v < width);
   sizes.push(Math.min(width, 2200));
@@ -165,7 +154,6 @@ async function processImage(id, inputPath, directory) {
   };
 }
 
-// ── Main ──────────────────────────────────────────────────────────────────────
 
 async function run() {
   console.log('▶ Clearing mock data and importing real media...\n');
@@ -173,7 +161,6 @@ async function run() {
   await mkdir(originalsDir, { recursive: true });
   await mkdir(mediaDir, { recursive: true });
 
-  // Shuffle for random placement — featured = first FEATURED_COUNT after shuffle
   const shuffled = [...FILES].sort(() => Math.random() - 0.5);
 
   const projects = [];
@@ -228,13 +215,11 @@ async function run() {
       console.log(`  ✓ Done (${media.type}, ${media.width}×${media.height})`);
     } catch (err) {
       console.error(`  ✗ Failed: ${err.message}`);
-      // Clean up partial artifacts
       await rm(directory, { recursive: true, force: true }).catch(() => {});
       await rm(originalDest, { force: true }).catch(() => {});
     }
   }
 
-  // Write projects.json (atomic rename)
   const tempPath = path.join(dataDir, `projects-import-${Date.now()}.tmp`);
   await writeFile(tempPath, JSON.stringify(projects, null, 2));
   const { rename } = await import('node:fs/promises');

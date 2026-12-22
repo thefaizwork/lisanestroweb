@@ -1,6 +1,7 @@
 'use client';
 import { useRef, useCallback } from 'react';
-import { motion, useMotionValue, useSpring, useReducedMotion } from 'motion/react';
+import { motion, useMotionValue, useSpring } from 'motion/react';
+import { useReducedMotion } from './use-reduced-motion';
 
 interface MagneticProps {
   children: React.ReactNode;
@@ -33,10 +34,6 @@ export function Magnetic({ children, strength = { x: 12, y: 8 } }: MagneticProps
     rawX.set(0);
     rawY.set(0);
   }, [rawX, rawY]);
-
-  if (reduced) {
-    return <>{children}</>;
-  }
 
   return (
     <motion.div

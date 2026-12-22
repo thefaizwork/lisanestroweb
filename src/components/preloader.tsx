@@ -1,6 +1,7 @@
 'use client';
 import { useEffect, useState } from 'react';
-import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
+import { AnimatePresence, motion } from 'motion/react';
+import { useReducedMotion } from './use-reduced-motion';
 
 export default function Preloader() {
   const [visible, setVisible] = useState(true);

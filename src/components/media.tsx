@@ -25,7 +25,6 @@ export function Media({ project, expanded = false }: { project: Project; expande
   const [quiet, setQuiet] = useState(false);
   const [manual, setManual] = useState(false);
 
-  // Detect reduced-motion / save-data
   useEffect(() => {
     const reduced = matchMedia('(prefers-reduced-motion: reduce)');
     const connection = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
@@ -35,7 +34,6 @@ export function Media({ project, expanded = false }: { project: Project; expande
     return () => reduced.removeEventListener('change', update);
   }, []);
 
-  // Near-viewport detection — sets near=true once element is close
   useEffect(() => {
     if (expanded) return;
     if (!frame.current) return;
@@ -47,7 +45,6 @@ export function Media({ project, expanded = false }: { project: Project; expande
     return () => observer.disconnect();
   }, [expanded]);
 
-  // Video viewport play/pause
   useEffect(() => {
     const element = video.current;
     if (!element || !near || expanded) return;
@@ -76,18 +73,19 @@ export function Media({ project, expanded = false }: { project: Project; expande
 
   const small = project.variants.find(v => v.format === 'mp4' && v.width <= 640)?.src;
 
-  // Poster src — used as placeholder until media loads
   const posterSrc = project.poster ?? undefined;
 
   return (
     <div
       ref={frame}
-      className={`media-frame${loaded ? ' loaded' : ''}`}
-      style={{ aspectRatio: `${project.width}/${project.height}` }}
+      className={`media-frame${loaded ? ' loaded' : ''}${expanded ? ' media-frame-expanded' : ''}${project.width / project.height >= 3 ? ' media-frame-wide' : ''}`}
+      style={{
+        aspectRatio: `${project.width}/${project.height}`,
+        ...(expanded ? { width: `min(100%, ${70 * project.width / project.height}vh)`, marginInline: 'auto' } : {}),
+      }}
     >
       {project.type === 'video' ? (
         <>
-          {/* Always show poster until video loads */}
           {!loaded && posterSrc && (
             <img
               src={posterSrc}
@@ -103,23 +101,15 @@ export function Media({ project, expanded = false }: { project: Project; expande
             width={project.width}
             height={project.height}
             poster={posterSrc}
+            src={near ? (!expanded && small ? small : project.src) : undefined}
             muted={!expanded}
             loop
             playsInline
             controls={expanded}
             preload={expanded ? 'metadata' : 'none'}
             onLoadedData={() => setLoaded(true)}
-            style={{ opacity: loaded ? 1 : 0, transition: 'opacity 0.35s ease' }}
-          >
-            {near && (
-              <>
-                {(small && !expanded) && (
-                  <source src={small} media="(max-width: 700px)" type="video/mp4" />
-                )}
-                <source src={project.src} type="video/mp4" />
-              </>
-            )}
-          </video>
+            style={{ opacity: expanded || loaded ? 1 : 0, transition: 'opacity 0.35s ease' }}
+          />
         </>
       ) : (
         <picture>
@@ -135,7 +125,7 @@ export function Media({ project, expanded = false }: { project: Project; expande
           )}
           <img
             src={
-              project.animated && quiet && !manual && posterSrc
+              project.animated && !expanded && quiet && !manual && posterSrc
                 ? posterSrc
                 : near
                   ? project.src
@@ -155,10 +145,12 @@ export function Media({ project, expanded = false }: { project: Project; expande
                     .join(',') || undefined
                 : undefined
             }
-            sizes="(max-width:650px) 100vw, (max-width:1000px) 50vw, 33vw"
+            sizes={expanded ? '90vw' : '(max-width:650px) 100vw, (max-width:1000px) 50vw, 33vw'}
           />
         </picture>
       )}
+
+      <span className="project-watermark" aria-hidden="true">LISAN ESTRO</span>
 
       {quiet && project.animated && !expanded && (
         <button

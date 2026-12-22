@@ -3,18 +3,18 @@ import {execFileSync} from 'node:child_process';
 import path from 'node:path';
 const root=process.cwd();await mkdir('public/studies',{recursive:true});await mkdir('data',{recursive:true});
 const studies=[
- ['Chromatic instinct','Brand identity',1000,1200,'#f2ddd9','#b92155','CHROMATIC','INSTINCT'],
- ['A mark in motion','Motion',960,960,'#153f69','#f8eece','IN GOOD','MOTION'],
- ['Ways of seeing','Digital',1200,900,'#dbe6eb','#174466','WAYS OF','SEEING'],
- ['Form follows feeling','Design',800,1000,'#f9af70','#832544','FORM','FEELING'],
- ['Between frames','Motion',700,1050,'#182334','#f5f0e7','BETWEEN','FRAMES'],
- ['An open system','Digital',1000,700,'#d6dfcf','#304b3e','OPEN','SYSTEM'],
- ['A different frequency','Motion',700,900,'#b3c6dd','#182334','DIFFERENT','FREQUENCY'],
- ['Soft signal','Design',800,800,'#edccdd','#8a2c52','SOFT','SIGNAL'],
- ['Notes on curiosity','Design',900,1200,'#e9e4da','#182334','STAY','CURIOUS'],
- ['Outside the ordinary','Brand identity',1000,700,'#1b314c','#f3e8d6','OUTSIDE','ORDINARY'],
- ['Room to experiment','Digital',800,1000,'#e3edf0','#0566a2','ROOM TO','EXPERIMENT'],
- ['In good company','Brand identity',1000,1000,'#dfe3bc','#405033','GOOD','COMPANY'],
+ ['Chromatic instinct','Logos',1000,1200,'#f2ddd9','#b92155','CHROMATIC','INSTINCT'],
+ ['A mark in motion','Logos',960,960,'#153f69','#f8eece','IN GOOD','MOTION'],
+ ['Ways of seeing','Banners',1200,900,'#dbe6eb','#174466','WAYS OF','SEEING'],
+ ['Form follows feeling','Banners',800,1000,'#f9af70','#832544','FORM','FEELING'],
+ ['Between frames','Logos',700,1050,'#182334','#f5f0e7','BETWEEN','FRAMES'],
+ ['An open system','Banners',1000,700,'#d6dfcf','#304b3e','OPEN','SYSTEM'],
+ ['A different frequency','Logos',700,900,'#b3c6dd','#182334','DIFFERENT','FREQUENCY'],
+ ['Soft signal','Banners',800,800,'#edccdd','#8a2c52','SOFT','SIGNAL'],
+ ['Notes on curiosity','Banners',900,1200,'#e9e4da','#182334','STAY','CURIOUS'],
+ ['Outside the ordinary','Logos',1000,700,'#1b314c','#f3e8d6','OUTSIDE','ORDINARY'],
+ ['Room to experiment','Banners',800,1000,'#e3edf0','#0566a2','ROOM TO','EXPERIMENT'],
+ ['In good company','Logos',1000,1000,'#dfe3bc','#405033','GOOD','COMPANY'],
 ];
 const projects=[];
 for(let i=0;i<studies.length;i++){

@@ -1,50 +1,53 @@
 'use client';
-import { useEffect, useRef, useState } from 'react';
-import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
-import type { Project } from '@/lib/types';
+import { useEffect, useRef, useState, type CSSProperties } from 'react';
+import { AnimatePresence, motion } from 'motion/react';
+import { useReducedMotion } from './use-reduced-motion';
+import { creativeCategories, type CreativeCategory, type Project } from '@/lib/types';
 import { Media } from './media';
 
-function genreOf(project: Project) {
-  return project.genre === 'Technology' ? 'Technology' : 'Creative';
-}
-
-function GenreSection({ genre, items, renderCard }: {
-  genre: 'Creative' | 'Technology';
-  items: Project[];
-  renderCard: (project: Project, index: number) => React.ReactNode;
-}) {
-  const [open, setOpen] = useState(false);
+function StudioMarquee() {
+  const [paused, setPaused] = useState(false);
+  const phrases = ['Ideas that move.', 'Design with intent.', 'Motion with meaning.', 'Made to stand out.'];
   return (
-    <details className="work-genre" onToggle={event => setOpen(event.currentTarget.open)}>
-      <summary>
-        <span className="genre-title">{genre} projects</span>
-        <small>{String(items.length).padStart(2, '0')}</small>
-        <span className="genre-arrow" aria-hidden="true">↗</span>
-      </summary>
-      {open && (items.length
-        ? <>
-            {genre === 'Creative' && (
-              <p className="genre-intro">
-                These projects shaped us. The new Lisan Estro brings sharper ideas,
-                finer execution, and a higher standard to everything we make.
-                Our best work is ahead.
-              </p>
-            )}
-            <div className="genre-grid">{items.map(renderCard)}</div>
-          </>
-        : <p className="genre-empty">Projects coming soon.</p>)}
-    </details>
+    <div className="studio-marquee">
+      <p className="studio-marquee-static">Ideas that move. Design with intent. Motion with meaning. Made to stand out.</p>
+      <div className="studio-marquee-window" aria-hidden="true">
+        <div className="studio-marquee-track" style={{ animationPlayState: paused ? 'paused' : 'running' }}>
+          {[0, 1].map(copy => (
+            <div className="studio-marquee-group" key={copy}>
+              {phrases.map((phrase, index) => (
+                <span className="studio-marquee-item" key={phrase}>
+                  <span className={index % 2 ? 'studio-marquee-accent' : ''}>{phrase}</span>
+                  <span className="studio-marquee-dot">&bull;</span>
+                </span>
+              ))}
+            </div>
+          ))}
+        </div>
+      </div>
+      <button
+        className="studio-marquee-toggle"
+        type="button"
+        onClick={() => setPaused(value => !value)}
+        aria-label={paused ? 'Resume scrolling studio text' : 'Pause scrolling studio text'}
+        title={paused ? 'Resume scrolling text' : 'Pause scrolling text'}
+      >
+        {paused ? '▶' : 'Ⅱ'}
+      </button>
+    </div>
   );
 }
 
 export function Gallery({ initial }: { initial: Project[] }) {
   const [projects, setProjects] = useState(initial);
   const [active, setActive] = useState<Project | null>(null);
+  const [open, setOpen] = useState(false);
+  const [category, setCategory] = useState<CreativeCategory | 'All'>('All');
+  const visibleProjects = category === 'All' ? projects : projects.filter(project => project.category === category);
   const reduced = useReducedMotion();
   const ease: [number, number, number, number] = [0.165, 0.84, 0.44, 1];
   const dialogPanelRef = useRef<HTMLDivElement>(null);
 
-  // Periodic refresh + focus refresh
   useEffect(() => {
     const refresh = () => {
       if (!document.hidden)
@@ -65,7 +68,6 @@ export function Gallery({ initial }: { initial: Project[] }) {
     };
   }, []);
 
-  // Dialog keyboard: Escape to close, Tab trapped inside panel
   useEffect(() => {
     if (!active) return;
     const fn = (e: KeyboardEvent) => {
@@ -93,11 +95,21 @@ export function Gallery({ initial }: { initial: Project[] }) {
     return () => document.removeEventListener('keydown', fn);
   }, [active]);
 
+  function navigateProject(direction: number) {
+    if (!active || !visibleProjects.length) return;
+    const index = visibleProjects.findIndex(project => project.id === active.id);
+    if (index === -1) return;
+    setActive(visibleProjects[(index + direction + visibleProjects.length) % visibleProjects.length]);
+  }
+
   function card(project: Project, index: number) {
     return (
       <motion.article
         key={project.id}
         className="project-card"
+        data-compact={project.category === 'Logos' ? 'logo' : project.height > project.width ? 'portrait' : 'standard'}
+        data-wide={project.width / project.height >= 2.5 ? 'true' : undefined}
+        style={{ '--preview-ratio': project.width / project.height } as CSSProperties}
         initial={reduced ? false : { opacity: 0, y: 28 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, amount: 0.05 }}
@@ -119,7 +131,7 @@ export function Gallery({ initial }: { initial: Project[] }) {
         </button>
         {project.description && <p>{project.description}</p>}
         <div className="project-meta">
-          <span className={`tag ${project.category.toLowerCase().includes('motion') ? 'pink' : ''}`}>
+          <span className={`tag ${project.category === 'Shorts' || project.category === 'Long Videos' ? 'pink' : ''}`}>
             {project.category}
           </span>
           <span>{project.year}</span>
@@ -132,23 +144,55 @@ export function Gallery({ initial }: { initial: Project[] }) {
   return (
     <section id="work" className="work-section">
       <div className="work-genres">
-        {(['Creative', 'Technology'] as const).map(genre => (
-          <GenreSection
-            key={genre}
-            genre={genre}
-            items={projects.filter(project => genreOf(project) === genre)}
-            renderCard={card}
-          />
-        ))}
+        <div className="work-genre">
+          <h2 className="creative-heading">
+            <button
+              type="button"
+              className="creative-heading-toggle"
+              aria-expanded={open}
+              aria-controls="creative-projects-panel"
+              onClick={() => setOpen(value => !value)}
+            >
+              <span className="genre-title">Creative projects</span>
+              <small>{String(projects.length).padStart(2, '0')}</small>
+              <span className="genre-arrow" aria-hidden="true">↗</span>
+            </button>
+          </h2>
+          <div className="creative-filters" role="group" aria-label="Filter creative projects">
+            {(['All', ...creativeCategories] as const).map(item => (
+              <button
+                type="button"
+                key={item}
+                className="creative-filter"
+                aria-pressed={category === item}
+                aria-controls="creative-projects-panel"
+                onClick={() => { setCategory(item); setOpen(true); }}
+              >
+                {item}
+              </button>
+            ))}
+          </div>
+          <div id="creative-projects-panel" hidden={!open}>
+            {open && (
+              <p className="archive-note">
+                Our past projects show where it all began. A new chapter starts at Lisan Estro,
+                with a higher standard for creativity, craft, and execution. Stay tuned for what&apos;s next;
+                our best work is yet to come.
+              </p>
+            )}
+            {open && (visibleProjects.length ? (
+              <div className="genre-grid" data-category={category}>{visibleProjects.map(card)}</div>
+            ) : (
+              <p className="genre-empty" role="status">
+                {category === 'All' ? 'Projects coming soon.' : `No ${category.toLowerCase()} yet. Check back soon.`}
+              </p>
+            ))}
+          </div>
+        </div>
       </div>
 
-      {projects.length === 0 && (
-        <p className="empty-gallery">
-          New perspectives are on their way.<br />Our project archive is taking shape.
-        </p>
-      )}
+      <StudioMarquee />
 
-      {/* Project detail overlay */}
       <AnimatePresence>
         {active && (
           <motion.div
@@ -215,25 +259,14 @@ export function Gallery({ initial }: { initial: Project[] }) {
               </div>
               <div className="dialog-next">
                 <button
-                  onClick={() =>
-                    setActive(
-                      projects[
-                        (projects.findIndex(p => p.id === active.id) - 1 + projects.length) %
-                          projects.length
-                      ],
-                    )
-                  }
+                  onClick={() => navigateProject(-1)}
+                  disabled={visibleProjects.length < 2}
                 >
                   ← Previous
                 </button>
                 <button
-                  onClick={() =>
-                    setActive(
-                      projects[
-                        (projects.findIndex(p => p.id === active.id) + 1) % projects.length
-                      ],
-                    )
-                  }
+                  onClick={() => navigateProject(1)}
+                  disabled={visibleProjects.length < 2}
                 >
                   Next project →
                 </button>

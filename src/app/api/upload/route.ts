@@ -21,7 +21,7 @@ export async function POST(request:Request){
  parser.on('file',(_field,file,info)=>{name=info.filename || 'upload';extension=path.extname(name).slice(1).toLowerCase();if(!['mp4','webm','gif','jpg','jpeg','png','webp','avif'].includes(extension)){file.resume();return;}original=`${id}.${extension}`;originalPath=path.join(dataDir,'originals',original);file.on('limit',()=>{limited=true;});tasks.push(pipeline(file,createWriteStream(originalPath,{flags:'wx'})));});
  if(!request.body)throw new Error('Missing file');
  await pipeline(Readable.fromWeb(request.body as Parameters<typeof Readable.fromWeb>[0]),parser);await Promise.all(tasks);if(limited)throw new Error('File exceeds upload size limit');if(!original)throw new Error('Choose a supported image or video');
- const media=await processMedia(id,original,extension);const project=projectSchema.parse({id,title:path.basename(name,path.extname(name)),original,...media,year:String(new Date().getFullYear())});await mutateProjects(projects=>[...projects,{...project,order:projects.length}]);return NextResponse.json(project);
+ const media=await processMedia(id,original,extension);const project=projectSchema.parse({id,title:path.basename(name,path.extname(name)),original,...media,category:media.type==='video'?'Shorts':'Banners',year:String(new Date().getFullYear())});await mutateProjects(projects=>[...projects,{...project,order:projects.length}]);return NextResponse.json(project);
  }catch(error){if(originalPath)await rm(originalPath,{force:true});if(id)await rm(path.join(dataDir,'media',id),{force:true,recursive:true});return NextResponse.json({error:error instanceof Error?error.message:'Upload failed'},{status:400});}finally{if(id)processing=false;}
 }
 

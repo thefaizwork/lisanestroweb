@@ -1,6 +1,7 @@
 'use client';
 import { useEffect } from 'react';
-import { motion, useMotionValue, useReducedMotion } from 'motion/react';
+import { motion, useMotionValue } from 'motion/react';
+import { useReducedMotion } from './use-reduced-motion';
 
 export default function Cursor() {
   const cx = useMotionValue(-200);
@@ -8,7 +9,6 @@ export default function Cursor() {
   const reduced = useReducedMotion();
 
   useEffect(() => {
-    // Only activate on true pointer device
     const mq = window.matchMedia('(hover:hover) and (pointer:fine)');
     if (!mq.matches || reduced) return;
 

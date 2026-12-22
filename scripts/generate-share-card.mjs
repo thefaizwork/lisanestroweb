@@ -44,7 +44,7 @@ const background = Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="$
   <text x="64" y="282" font-family="Arial,Helvetica,sans-serif" font-size="104" font-weight="700" letter-spacing="-7" fill="#1a1714">Ideas with</text>
   <text x="64" y="382" font-family="Arial,Helvetica,sans-serif" font-size="104" font-weight="700" letter-spacing="-7" fill="#1a1714">edge.</text>
   <text x="66" y="454" font-family="Georgia,serif" font-size="53" font-style="italic" fill="#2a5ec4">Made to move.</text>
-  <text x="64" y="592" font-family="Arial,Helvetica,sans-serif" font-size="16" letter-spacing="1.1" fill="#665e58">CREATIVE DIRECTION  ·  MOTION  ·  DIGITAL EXPERIENCES</text>
+  <text x="64" y="592" font-family="Arial,Helvetica,sans-serif" font-size="16" letter-spacing="1.1" fill="#665e58">CREATIVE DIRECTION  ·  MOTION  ·  BRAND IDENTITY</text>
 </svg>`);
 
 const image = await sharp(background)
